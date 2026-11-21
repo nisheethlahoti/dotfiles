@@ -300,6 +300,8 @@ bindkey '^[[B'    z4h-down-line-or-history-local          # down       next comm
 bindkey '^?'      backward-delete-char                    # bs         delete one char backward
 bindkey '^[[1;5A' up-line-or-history                      # ctrl+up    prev cmd in global history
 bindkey '^[[1;5B' down-line-or-history                    # ctrl+down  next cmd in global history
+bindkey '^[[1;3D' backward-word                           # alt+left   prev word
+bindkey '^[[1;3C' forward-word                            # alt+right  next word
 bindkey '^E'      _expand_alias                           # ctrl+E     expand alias
 bindkey '^[[1;2D' z4h-cd-back                             # ⇧+left     cd into the prev directory
 bindkey '^[[1;2C' z4h-cd-forward                          # ⇧+right    cd into the next directory

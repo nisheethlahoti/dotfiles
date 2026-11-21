@@ -1,0 +1,32 @@
+theme "tokyo-night-dark"
+pane_frame_style "titles"
+default_mode "normal"
+scroll_buffer_size 1_000_000
+serialization_interval 900  // Every 15 minutes
+post_command_discovery_hook "echo zsh -ic \"$RESURRECT_COMMAND\""
+
+terminal {
+    font "MesloLGS NF"
+    font_size 13
+    startup_mode "fullscreen"
+}
+
+// Super h/n/=/- are taken by zellij's terminal app, hence Super d.
+keybinds preset="default" primary="Ctrl Alt" secondary="Super" {
+    unbind "Super n" "Super =" "Super +" "Super -"
+    shared_except "locked" {
+        bind "Super d" { NewPane; }
+        bind "Super t" { NewTab; }
+        bind "Super Enter" { FocusGuestSession; }
+        bind "Super Shift Enter" { FocusHostSession; }
+        bind "Super 1" { GoToTab 1; }
+        bind "Super 2" { GoToTab 2; }
+        bind "Super 3" { GoToTab 3; }
+        bind "Super 4" { GoToTab 4; }
+        bind "Super 5" { GoToTab 5; }
+        bind "Super 6" { GoToTab 6; }
+        bind "Super 7" { GoToTab 7; }
+        bind "Super 8" { GoToTab 8; }
+        bind "Super 9" { GoToTab 9; }
+    }
+}
