@@ -37,7 +37,7 @@ function gitshow() {
 
 function update-all() {
   update-pkgs
-  nvim --headless "+Lazy! sync" +qa
+  nvim --headless "+lua vim.pack.update(nil, { force = true })" +qa
   uv tool upgrade --all
   claude update
   ~/.tmux/plugins/tpm/bin/update_plugins all
@@ -278,7 +278,7 @@ SAVEHIST=1000000000                        # infinite command history
 
 bindkey -e  # enable emacs keymap
 
-z4h source ~/.fzf.zsh                           # load fzf
+source <(fzf --zsh)                             # load fzf
 bindkey -r '^[c'                                # remove binding to fzf-cd-widget
 bindkey -r '^T'                                 # remove binding to fzf-complete
 
