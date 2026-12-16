@@ -17,7 +17,7 @@ vim.opt.lcs:append('extends:@')         -- Show marker if line extends beyond sc
 vim.o.list = true                       -- Show whitespace characters and line-extend markers
 vim.o.foldenable = false                -- Folds off by default
 vim.o.foldmethod = 'expr'               -- Fold according to given expression (treesitter)
-vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.o.foldexpr = vim.treesitter.foldexpr
 vim.o.winborder = 'single'              -- Use single line for window borders
 vim.opt.clipboard:append('unnamedplus') -- Use clipboard by default for yank/delete/paste
 vim.opt.display:append('uhex')          -- Show hex for unprintable characters
@@ -39,7 +39,7 @@ vim.g.python3_host_prog = vim.env.HOME .. '/basepython/.venv/bin/python'
 
 -- Difference from original file
 vim.api.nvim_create_user_command('DiffOrig',
-    'vnew | set buftype=nofile | read ++edit # | 0d_ | diffthis | wincmd p | diffthis', {})
+    'vnew | set buftype=nofile | read ++edit # | 0d_ | diffthis | wincmd p | diffthis')
 
 -- For tmux-like zooming
 keymap('', '<Leader>t', ':tab split<CR>', { desc = 'Make new tab with just this window' })
@@ -61,8 +61,7 @@ vim.cmd.packadd('nvim.difftool')
 
 -- Commands to change directory to current file's and back to global
 keymap('n', '<Leader>cd', ':lcd %:p:h | pwd<CR>', { desc = 'Change directory to file' })
-keymap('n', '<Leader>cD', ':exe "lcd" getcwd(-1, -1) | pwd<CR>',
-    { desc = 'Change directory to global' })
+keymap('n', '<Leader>cD', ':lcd! | pwd<CR>', { desc = 'Reset directory to global' })
 
 -- Keymaps for browsing quickfix list
 keymap('', '<Leader>q', '<cmd>copen<CR>', { desc = 'Open quickfix list' })
@@ -124,10 +123,7 @@ vim.pack.add {
     gh('folke/sidekick.nvim'),                         -- Next edit suggestion + LLM Chat
     gh('folke/lazydev.nvim'),                          -- Editing neovim config itself
 }
--- Delete plugins no longer listed above (vim.pack has no `clean`)
-local inactive = vim.iter(vim.pack.get(nil, { info = false }))
-    :filter(function(p) return not p.active end):map(function(p) return p.spec.name end):totable()
-if #inactive > 0 then vim.pack.del(inactive) end
+pcall(vim.cmd.packdel, '++all') -- Delete plugins no longer listed above
 
 require('mini.icons').setup()        -- Icons for lualine, fzf, etc.
 MiniIcons.mock_nvim_web_devicons()   -- Required for lualine
@@ -218,7 +214,7 @@ require('nvim-treesitter').install { 'bash', 'cpp', 'lua', 'python', 'rust', 'vi
 vim.api.nvim_create_autocmd('FileType', {
     callback = function()
         if pcall(vim.treesitter.start) then
-            vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            vim.bo.indentexpr = require('nvim-treesitter').indentexpr
         end
     end,
 })
@@ -397,7 +393,7 @@ highlight(0, '@string.documentation', { ctermfg = 13, cterm = { italic = true },
 highlight(0, '@comment.documentation', { link = '@string.documentation' })
 
 -- Link all hl groups ending in '.builtin' to '@variable.builtin'
-for group in pairs(vim.api.nvim_get_hl(0, {})) do
+for group in pairs(vim.api.nvim_get_hl(0)) do
     if vim.endswith(group, '.builtin') and group ~= '@variable.builtin' then
         highlight(0, group, { link = '@variable.builtin' })
     end
