@@ -35,7 +35,7 @@ if vim.env.SSH_TTY then
 end
 
 vim.g.mapleader = ' '
-vim.g.python3_host_prog = vim.env.HOME .. '/basepython/bin/python'
+vim.g.python3_host_prog = vim.env.HOME .. '/basepython/.venv/bin/python'
 
 -- Difference from original file
 vim.api.nvim_create_user_command('DiffOrig',

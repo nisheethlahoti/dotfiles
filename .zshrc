@@ -424,6 +424,7 @@ alias frame_rate="ffprobe -v error -select_streams v:0 -of csv=p=0 -show_entries
 alias timestamps="ffprobe -v error -select_streams v:0 -of csv=p=0 -show_entries frame=coded_picture_number,pts_time"
 alias tempssh="ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no"
 alias ffprobe="ffprobe -hide_banner"
+alias uvbase="uv --project ~/basepython"
 
 export NVIMRC=~/.config/nvim/init.lua
 export EDITOR=nvim
@@ -463,6 +464,6 @@ export AGY_BLOCK_CONSUMER_OAUTH=1
 # Activate env if present, else base python env (needs to be done at the end since deactivate pops the path from there)
 if [ -f .venv/bin/activate ] ; then
   source .venv/bin/activate
-elif [ -d ~/basepython/bin ] ; then
-  source ~/basepython/bin/activate
+elif [ -d ~/basepython/.venv/bin ] ; then
+  source ~/basepython/.venv/bin/activate
 fi
