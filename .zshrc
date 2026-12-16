@@ -39,7 +39,6 @@ function update-all() {
   update-pkgs
   nvim --headless "+lua vim.pack.update(nil, { force = true })" +qa
   uv tool upgrade --all
-  claude update
   ~/.tmux/plugins/tpm/bin/update_plugins all
 
   ! [ -f ~/.zsh_history.bak ] ||
